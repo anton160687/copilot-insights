@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "copilot-insights"
+version = "0.1.0"
+description = "Local analytics for Copilot chat history: feature search, tokens, cost"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+insights = "insights.cli:main"
+
+[tool.setuptools]
+packages = ["insights", "insights.adapters"]

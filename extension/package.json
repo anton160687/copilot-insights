@@ -1,0 +1,383 @@
+{
+  "name": "copilot-insights",
+  "displayName": "Copilot Insights",
+  "description": "Поиск чатов Copilot по фичам, учёт токенов и оценка стоимости",
+  "version": "0.2.1",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "copilotInsights",
+          "title": "Copilot Insights",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "copilotInsights": [
+        {
+          "id": "copilotInsights.features",
+          "name": "Фичи"
+        },
+        {
+          "id": "copilotInsights.top",
+          "name": "Топ по токенам"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "copilotInsights.features",
+        "contents": "Индекс ещё не построен.\n[Построить индекс](command:copilotInsights.sync)\n[Проверить окружение](command:copilotInsights.diagnose)"
+      }
+    ],
+    "commands": [
+      {
+        "command": "copilotInsights.sync",
+        "title": "Insights: Обновить индекс",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "copilotInsights.refresh",
+        "title": "Insights: Перечитать индекс",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "copilotInsights.search",
+        "title": "Insights: Поиск по чатам",
+        "icon": "$(search)"
+      },
+      {
+        "command": "copilotInsights.showTop",
+        "title": "Insights: Топ по токенам",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "copilotInsights.openSession",
+        "title": "Открыть карточку сессии",
+        "icon": "$(preview)"
+      },
+      {
+        "command": "copilotInsights.openChat",
+        "title": "Открыть чат в Copilot",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "copilotInsights.copySessionId",
+        "title": "Скопировать id сессии",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "copilotInsights.copyChatLink",
+        "title": "Скопировать ссылку на чат",
+        "icon": "$(link)"
+      },
+      {
+        "command": "copilotInsights.diagnose",
+        "title": "Insights: Проверить окружение"
+      },
+      {
+        "command": "copilotInsights.liveOn",
+        "title": "Insights: Включить живую ленту",
+        "icon": "$(broadcast)"
+      },
+      {
+        "command": "copilotInsights.liveOff",
+        "title": "Insights: Выключить живую ленту",
+        "icon": "$(debug-disconnect)"
+      },
+      {
+        "command": "copilotInsights.liveOpen",
+        "title": "Insights: Открыть живую ленту в браузере",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "copilotInsights.liveCopyUrl",
+        "title": "Insights: Скопировать адрес потока",
+        "icon": "$(link)"
+      },
+      {
+        "command": "copilotInsights.mobilePair",
+        "title": "Insights: Пейринг мобильного пульта",
+        "icon": "$(device-mobile)"
+      },
+      {
+        "command": "copilotInsights.mobileOn",
+        "title": "Insights: Включить мобильный пульт",
+        "icon": "$(broadcast)"
+      },
+      {
+        "command": "copilotInsights.mobileOff",
+        "title": "Insights: Выключить мобильный пульт",
+        "icon": "$(debug-disconnect)"
+      },
+      {
+        "command": "copilotInsights.simulatePhoneCommand",
+        "title": "Insights: Выполнить команду пульта"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "copilotInsights.search",
+          "when": "view == copilotInsights.features",
+          "group": "navigation@1"
+        },
+        {
+          "command": "copilotInsights.refresh",
+          "when": "view == copilotInsights.features",
+          "group": "navigation@2"
+        },
+        {
+          "command": "copilotInsights.sync",
+          "when": "view == copilotInsights.features",
+          "group": "navigation@3"
+        },
+        {
+          "command": "copilotInsights.refresh",
+          "when": "view == copilotInsights.top",
+          "group": "navigation@1"
+        },
+        {
+          "command": "copilotInsights.mobilePair",
+          "when": "view == copilotInsights.features",
+          "group": "navigation@4"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "copilotInsights.openSession",
+          "when": "viewItem == session",
+          "group": "inline@1"
+        },
+        {
+          "command": "copilotInsights.openChat",
+          "when": "viewItem == session",
+          "group": "inline@2"
+        },
+        {
+          "command": "copilotInsights.copySessionId",
+          "when": "viewItem == session",
+          "group": "1_copy@1"
+        },
+        {
+          "command": "copilotInsights.copyChatLink",
+          "when": "viewItem == session",
+          "group": "1_copy@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "copilotInsights.openSession",
+          "when": "false"
+        },
+        {
+          "command": "copilotInsights.openChat",
+          "when": "false"
+        },
+        {
+          "command": "copilotInsights.copySessionId",
+          "when": "false"
+        },
+        {
+          "command": "copilotInsights.copyChatLink",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Copilot Insights",
+      "properties": {
+        "copilotInsights.pythonPath": {
+          "type": "string",
+          "default": "python",
+          "description": "Интерпретатор Python, в котором доступен модуль insights."
+        },
+        "copilotInsights.daemonPath": {
+          "type": "string",
+          "default": "",
+          "description": "Каталог daemon (содержит insights/cli.py). Пусто — искать рядом с расширением."
+        },
+        "copilotInsights.dbPath": {
+          "type": "string",
+          "default": "",
+          "description": "Путь к insights.db. Пусто — data/insights.db рядом с daemon."
+        },
+        "copilotInsights.pricesPath": {
+          "type": "string",
+          "default": "",
+          "description": "Путь к prices.toml для оценки стоимости. Пусто — prices.toml в корне проекта."
+        },
+        "copilotInsights.autoSync": {
+          "type": "boolean",
+          "default": true,
+          "description": "Обновлять индекс при запуске VS Code (инкрементально, несколько секунд)."
+        },
+        "copilotInsights.copilotHome": {
+          "type": "string",
+          "default": "",
+          "description": "Каталог ~/.copilot, где лежит session-state. Пусто — домашний каталог пользователя."
+        },
+        "copilotInsights.liveFeedEnabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Поднимать живую ленту (SSE на localhost) при старте VS Code."
+        },
+        "copilotInsights.liveFeedHost": {
+          "type": "string",
+          "default": "127.0.0.1",
+          "description": "Адрес живой ленты. Оставьте 127.0.0.1, если игра запускается на этой же машине."
+        },
+        "copilotInsights.liveFeedPort": {
+          "type": "integer",
+          "default": 4790,
+          "minimum": 1024,
+          "maximum": 65535,
+          "description": "Порт живой ленты. Если занят, берётся следующий свободный (до 10 попыток)."
+        },
+        "copilotInsights.liveFeedToken": {
+          "type": "string",
+          "default": "",
+          "description": "Токен доступа к потоку. Создаётся автоматически при первом запуске."
+        },
+        "copilotInsights.liveFeedRequireToken": {
+          "type": "boolean",
+          "default": true,
+          "description": "Требовать ?token= в запросах к ленте. Выключение отдаёт названия чатов любому локальному процессу."
+        },
+        "copilotInsights.liveFeedScanSeconds": {
+          "type": "integer",
+          "default": 2,
+          "minimum": 1,
+          "maximum": 60,
+          "description": "Как часто проверять события чатов (состояния агентов)."
+        },
+        "copilotInsights.liveFeedRefreshSeconds": {
+          "type": "integer",
+          "default": 30,
+          "minimum": 5,
+          "maximum": 3600,
+          "description": "Как часто перечитывать модель мира из индекса (объекты, токены, ожидания)."
+        },
+        "copilotInsights.liveFeedSyncSeconds": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 3600,
+          "description": "Периодический инкрементальный sync при включённой ленте. 0 — не синхронизировать автоматически."
+        },
+        "copilotInsights.liveActiveSeconds": {
+          "type": "integer",
+          "default": 120,
+          "minimum": 10,
+          "maximum": 86400,
+          "description": "Через сколько секунд без новых событий незавершённая работа считается неактивной."
+        },
+        "copilotInsights.liveRecentSeconds": {
+          "type": "integer",
+          "default": 3600,
+          "minimum": 60,
+          "maximum": 2592000,
+          "description": "Дольше этого — агент спит; короче — стоит рядом с объектом."
+        },
+        "copilotInsights.maxSessionsPerFeature": {
+          "type": "integer",
+          "default": 25,
+          "minimum": 1,
+          "maximum": 500,
+          "description": "Сколько последних сессий показывать внутри фичи."
+        },
+        "copilotInsights.openChatStrategy": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "command",
+            "uri",
+            "clipboard"
+          ],
+          "enumDescriptions": [
+            "Команда VS Code, затем deep-link, затем копирование ссылки",
+            "Только внутренняя команда открытия чата",
+            "Только deep-link agent-host-session://",
+            "Всегда копировать ссылку в буфер"
+          ],
+          "default": "auto",
+          "description": "Как открывать чат из карточки сессии."
+        },
+        "copilotInsights.showArchived": {
+          "type": "boolean",
+          "default": false,
+          "description": "Показывать сессии, удалённые из истории Copilot."
+        },
+        "copilotInsights.ntfyEnabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Поднимать мобильный пульт при старте VS Code."
+        },
+        "copilotInsights.ntfyServer": {
+          "type": "string",
+          "default": "https://ntfy.sh",
+          "description": "Сервер ntfy. Укажите свой, чтобы не отдавать данные третьей стороне."
+        },
+        "copilotInsights.ntfyOutTopic": {
+          "type": "string",
+          "default": "",
+          "description": "Топик для уведомлений на телефон (заполняется командой «Пейринг»)."
+        },
+        "copilotInsights.ntfyInTopic": {
+          "type": "string",
+          "default": "",
+          "description": "Топик для команд с телефона (заполняется командой «Пейринг»)."
+        },
+        "copilotInsights.pollSeconds": {
+          "type": "integer",
+          "default": 4,
+          "minimum": 2,
+          "maximum": 60,
+          "description": "Как часто опрашивать индекс и топик команд."
+        },
+        "copilotInsights.shareDetails": {
+          "type": "boolean",
+          "default": false,
+          "description": "Отправлять на телефон текст команд и вопросов. По умолчанию — только имя инструмента и проект."
+        },
+        "copilotInsights.autoApprovePrevious": {
+          "type": "boolean",
+          "default": false,
+          "description": "Служебное: прежнее значение автосогласия для восстановления."
+        },
+        "copilotInsights.pairingPin": {
+          "type": "string",
+          "default": "",
+          "description": "PIN для опасных команд с телефона (send, allowall). Создаётся при пейринге."
+        },
+        "copilotInsights.allowRemoteAllowAll": {
+          "type": "boolean",
+          "default": false,
+          "description": "Разрешить включать автосогласие с телефона. По умолчанию запрещено."
+        },
+        "copilotInsights.remoteDenyPatterns": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Регулярные выражения: такие действия нельзя подтвердить с телефона, только в VS Code. Пусто — встроенный список (git push, deploy, migrate, ssh, .env, prod и т.п.)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "powershell -ExecutionPolicy Bypass -File ../scripts/build-vsix.ps1"
+  }
+}
